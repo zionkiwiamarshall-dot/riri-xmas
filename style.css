@@ -1,0 +1,78 @@
+@font-face{font-family:Caprasimo;src:url(fonts/caprasimo-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--night:#04232a;--leaf:#0a6b56;--flame:#d9240f;--sun:#ffc24a;--cloth:#fff3d6;--ink:#2b0f0a}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--night);color:var(--cloth);font:400 19px/1.45 "Alegreya Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}
+
+#intro{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 58px) 24px 0;pointer-events:none;transition:opacity .9s}
+h1{font:400 clamp(46px,14vw,78px)/.98 Caprasimo,Georgia,serif;text-wrap:balance}
+#intro p{margin-top:16px;max-width:31ch;font-size:20px}
+body:not([data-phase=start]) #intro{opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
+
+.dock{position:fixed;left:0;right:0;bottom:0;padding:0 20px calc(env(safe-area-inset-bottom) + 26px);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;pointer-events:none}
+.dock>*{pointer-events:auto}
+body:not([data-phase=start]) #startDock,body:not([data-phase=tree]) #hint,body:not([data-phase=finale]) #endDock{display:none}
+.btn{background:var(--sun);color:var(--ink);font-weight:700;font-size:20px;padding:15px 30px;border-radius:999px;min-height:54px}
+.btn:active{transform:scale(.97)}
+.plain{padding:12px 16px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#hold{position:relative;overflow:hidden;background:var(--cloth);width:min(320px,86vw);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#hold::before{content:"";position:absolute;inset:0;background:var(--sun);transform:scaleX(var(--p,0));transform-origin:left}
+#hold span{position:relative}
+#hint{font-size:20px;text-wrap:balance}
+#hintText{max-width:30ch;text-shadow:0 1px 10px var(--night)}
+#sound{position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 6px);font-size:16px;padding:12px;min-height:44px;z-index:3}
+
+.pin{position:fixed;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;padding:0}
+#starBtn{width:96px;height:96px;margin:-48px 0 0 -48px}
+
+/* Cards are kangas: a printed border, a picture in the middle and a saying along the hem */
+dialog{border:0;padding:0;margin:auto;width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--cloth);color:var(--ink);--hem:var(--leaf);overscroll-behavior:contain}
+dialog :focus-visible{outline-color:var(--ink);outline-offset:-2px}
+dialog::backdrop{background:rgb(2 22 27/.74)}
+dialog[open]{animation:unfold .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes unfold{from{clip-path:inset(48% 0);transform:scale(.96)}to{clip-path:inset(0);transform:none}}
+.kanga{border:30px solid;border-image:url(kanga-green.svg) 60 round}
+.red .kanga{border-image-source:url(kanga-red.svg)}
+.red{--hem:#b8190b}
+.kanga img{display:block;width:100%;height:auto;aspect-ratio:4/5;max-height:56dvh;object-fit:cover}
+.words{padding:20px 18px 16px}
+.words h2{font:400 31px/1.08 Caprasimo,Georgia,serif;text-wrap:balance;margin-bottom:10px}
+.words p+p{margin-top:12px}
+.jina{background:var(--hem);color:var(--cloth);font:400 21px/1.2 Caprasimo,Georgia,serif;text-align:center;padding:12px 10px 13px;text-wrap:balance}
+.close{display:block;margin:4px auto 6px;font-weight:700}
+
+.sweep{position:relative;background:var(--sun);display:grid;min-height:270px}
+#voucher{padding:26px 22px;align-self:center;text-align:center;font-size:21px}
+#voucher strong{display:block;font:400 34px/1.05 Caprasimo,Georgia,serif;margin-bottom:12px}
+#petals{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
+#petals.gone{opacity:0;pointer-events:none}
+label{display:block;font-weight:700;margin:14px 0 6px}
+textarea{width:100%;font:inherit;color:inherit;background:#fff;border:2px solid var(--leaf);border-radius:0;padding:10px 12px;resize:none}
+#wishForm .btn{width:100%;margin-top:12px}
+#letter .words{font-size:20px;padding-top:24px}
+#letter h2{font-size:38px}
+.sign{font:400 25px/1.2 Caprasimo,Georgia,serif}
+
+/* no 3D on this device: same gifts, plain list */
+.flat #scene,.flat .plain.back{display:none}
+.flat{overflow:auto;height:auto}
+.flat main{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:90px 24px 140px;max-width:420px;margin:auto}
+.flat .pin{position:static;transform:none!important;margin:0;width:100%;height:110px;border-radius:55px;background:var(--flame)}
+.flat .pin::after{content:attr(aria-label);font-weight:700}
+.flat .pin.done{background:var(--leaf)}
+
+@media(min-aspect-ratio:115/100){
+  #intro{top:50%;transform:translateY(-62%);left:7vw;right:auto;padding:0;max-width:44vw}
+  h1{font-size:clamp(44px,7.2vw,112px)}
+  #startDock,#hint,#endDock{left:7vw;right:auto;padding-left:0;bottom:12vh;align-items:flex-start;text-align:left}
+  #hintText{max-width:16ch;font-size:26px;line-height:1.25}
+}
+@media(max-height:480px){h1{font-size:40px}#startDock{bottom:0}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}#intro,#petals{transition:none}}

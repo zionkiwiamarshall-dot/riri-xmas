@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Merry Christmas, Riri</title>
+<meta name="description" content="I grew you a tree. Hold the button.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#04232a">
+<meta property="og:title" content="Merry Christmas, Riri">
+<meta property="og:description" content="I grew you a tree. Hold the button.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zionkiwiamarshall-dot.github.io/riri-xmas/og.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- data-name is the word the lights spell at the end -->
+<body data-phase="start" data-name="Riri">
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header id="intro">
+  <h1>Merry Christmas, Riri</h1>
+  <p>No snow here. Our flame trees turn red for Christmas instead, so I grew you one.</p>
+</header>
+
+<button id="sound" aria-pressed="true">Sound on</button>
+
+<main>
+  <button class="pin bauble" aria-label="First bauble" hidden></button>
+  <button class="pin bauble" aria-label="Second bauble" hidden></button>
+  <button class="pin bauble" aria-label="Third bauble" hidden></button>
+  <button class="pin bauble" aria-label="Fourth bauble" hidden></button>
+  <button class="pin bauble" aria-label="Fifth bauble" hidden></button>
+  <button class="pin bauble" aria-label="Sixth bauble" hidden></button>
+  <button class="pin" id="starBtn" aria-label="The star" hidden></button>
+</main>
+
+<div class="dock" id="startDock">
+  <button class="btn" id="hold"><span id="holdText">Hold to make it bloom</span></button>
+</div>
+<div class="dock" id="hint" role="status"
+  data-first="Six baubles, and something from me inside each one. Tap any of them."
+  data-done="That's all six. Now tap the star.">
+  <p id="hintText"></p>
+</div>
+<div class="dock" id="endDock">
+  <button class="btn" id="read">Read your letter</button>
+  <button class="plain" id="back">Back to the tree</button>
+</div>
+
+<dialog id="gift1" aria-label="Your laugh"><div class="kanga">
+  <img src="photos/laugh.jpg" alt="Riri laughing with her eyes closed" loading="lazy">
+  <div class="words"><h2>This laugh.</h2><p>If I only got one thing for Christmas, I'd ask for this, on repeat, with your eyes disappearing exactly like that.</p></div>
+  <p class="jina">Cheko lako, furaha yangu</p>
+  <button class="close plain">Back to the tree</button>
+</div></dialog>
+
+<dialog id="gift2" class="red" aria-label="A kiss"><div class="kanga">
+  <img src="photos/kiss.jpg" alt="Riri blowing a kiss at the camera" loading="lazy">
+  <div class="words"><h2>I'm collecting this one in person.</h2><p>A kiss through a screen is only a promise. You owe me the real thing, plus interest.</p></div>
+  <p class="jina">Busu moja halitoshi</p>
+  <button class="close plain">Back to the tree</button>
+</div></dialog>
+
+<dialog id="gift3" aria-label="15 November 2025"><div class="kanga">
+  <img src="photos/cheek.jpg" alt="Him kissing Riri on the cheek" loading="lazy">
+  <div class="words"><h2>15 November 2025</h2><p>Look how sure I was. More than a year later I'm still that sure, and still aiming for the same cheek.</p></div>
+  <p class="jina">Bado ni wewe</p>
+  <button class="close plain">Back to the tree</button>
+</div></dialog>
+
+<dialog id="gift4" class="red" aria-label="The two of us"><div class="kanga">
+  <img src="photos/us.jpg" alt="The two of us laughing, faces pressed together" loading="lazy">
+  <div class="words"><h2>We tried to be serious.</h2><p>It lasted about a second. Please never become a sensible couple with me.</p></div>
+  <p class="jina">Sisi wawili</p>
+  <button class="close plain">Back to the tree</button>
+</div></dialog>
+
+<dialog id="gift5" aria-label="A present under the petals"><div class="kanga">
+  <div class="words"><h2>Your present is under the petals.</h2><p>Sweep them away with your finger.</p></div>
+  <div class="sweep">
+    <div id="voucher" aria-hidden="true"><strong>One whole day, all yours</strong>You pick the place, the food and the music. I bring myself, and my phone stays in my pocket.</div>
+    <canvas id="petals" aria-hidden="true"></canvas>
+  </div>
+  <button class="plain" id="sweepAll" style="display:block;margin:auto">Sweep them all away</button>
+  <p class="jina">Zawadi yako</p>
+  <button class="close plain">Back to the tree</button>
+</div></dialog>
+
+<dialog id="gift6" class="red" aria-label="A wish"><div class="kanga">
+  <form id="wishForm" class="words"><h2>This one is empty, for your wish.</h2>
+    <p>Write it down and I'll put it in a lantern. It goes up to the sky, not to me, so be honest.</p>
+    <label for="wish">Your wish</label>
+    <textarea id="wish" rows="3" maxlength="240"></textarea>
+    <button class="btn">Send it up</button>
+  </form>
+  <p class="jina">Tamani, mpenzi</p>
+  <button class="close plain">Back to the tree</button>
+</div></dialog>
+
+<dialog id="letter" class="red" aria-label="Your letter"><div class="kanga">
+  <div class="words">
+    <h2>Riri,</h2>
+    <p>The last page I made you was for a heavy day. I wanted this one to be for a happy one.</p>
+    <p>That tree was just branches until you touched it. I didn't have to think hard about where I got the idea. It's what you do to a room, and to a bad week, and to me.</p>
+    <p>I hope today is loud and warm, with too much food and people who love you. And when it goes quiet tonight, I hope you know somebody is thinking about you and smiling at his phone like a fool.</p>
+    <p>Thank you for this year, the easy parts and the hard ones. I'd pick you again for the next one without needing a minute to decide.</p>
+    <p class="sign">I love you. Merry Christmas.</p>
+  </div>
+  <p class="jina">Krismasi njema, mpenzi wangu</p>
+  <button class="close plain">Close the letter</button>
+</div></dialog>
+
+<noscript><p style="position:fixed;bottom:20px;left:20px">Turn on JavaScript to see your tree.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
